@@ -1,0 +1,450 @@
+/* Performance Monitor Styles */
+.performance-monitor {
+    position: fixed;
+    z-index: 9999;
+    font-family: 'Inter', monospace;
+    font-size: 12px;
+    user-select: none;
+}
+
+.performance-monitor.top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.performance-monitor.top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.performance-monitor.bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.performance-monitor.bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Monitor Toggle */
+.monitor-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.monitor-toggle:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.05);
+}
+
+.monitor-icon {
+    font-size: 14px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.excellent {
+    background-color: #10b981;
+}
+
+.status-indicator.good {
+    background-color: #f59e0b;
+}
+
+.status-indicator.fair {
+    background-color: #f97316;
+}
+
+.status-indicator.poor {
+    background-color: #ef4444;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Monitor Panel */
+.monitor-panel {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 0.5rem;
+    width: 320px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.performance-monitor.top-left .monitor-panel,
+.performance-monitor.top-right .monitor-panel {
+    bottom: auto;
+    top: 100%;
+    margin-bottom: 0;
+    margin-top: 0.5rem;
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Monitor Header */
+.monitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.monitor-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    color: #374151;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.metric-item {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.metric-item.overall-status {
+    grid-column: 1 / -1;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-status {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.metric-status.excellent {
+    color: #10b981;
+}
+
+.metric-status.good {
+    color: #f59e0b;
+}
+
+.metric-status.fair {
+    color: #f97316;
+}
+
+.metric-status.poor {
+    color: #ef4444;
+}
+
+/* Mini Chart */
+.metric-chart {
+    height: 30px;
+    margin: 0.25rem 0;
+}
+
+.mini-chart {
+    width: 100%;
+    height: 100%;
+}
+
+/* Load Time Bar */
+.load-time-bar {
+    height: 4px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.load-time-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* API Stats */
+.api-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+.api-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.api-stat-label {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+.api-stat-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.api-stat-value.error {
+    color: #ef4444;
+}
+
+.api-stat-value.warning {
+    color: #f59e0b;
+}
+
+/* Memory Usage */
+.metric-detail {
+    margin-top: 0.5rem;
+}
+
+.memory-usage {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* Status Indicators */
+.status-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.status-dot.excellent {
+    background-color: #10b981;
+}
+
+.status-dot.good {
+    background-color: #f59e0b;
+}
+
+.status-dot.fair {
+    background-color: #f97316;
+}
+
+.status-dot.poor {
+    background-color: #ef4444;
+}
+
+/* Monitor Footer */
+.monitor-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.performance-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tip {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.tip.success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #065f46;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.tip.warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #92400e;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.tip.error {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #991b1b;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Collapsed State */
+.performance-monitor.collapsed .monitor-panel {
+    display: none;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .monitor-panel {
+        background: rgba(31, 41, 55, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .monitor-header h4 {
+        color: #f9fafb;
+    }
+    
+    .metric-item {
+        background: rgba(55, 65, 81, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .metric-status {
+        color: #f9fafb;
+    }
+    
+    .api-stat-value {
+        color: #f9fafb;
+    }
+    
+    .close-btn {
+        color: #9ca3af;
+    }
+    
+    .close-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #d1d5db;
+    }
+    
+    .monitor-footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .performance-monitor {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        left: auto;
+        top: auto;
+    }
+    
+    .monitor-panel {
+        width: 280px;
+        right: 0;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+    }
+    
+    .metric-item.overall-status {
+        grid-column: 1;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .status-indicator,
+    .monitor-toggle,
+    .monitor-panel,
+    .load-time-fill,
+    .status-dot {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .monitor-panel {
+        background: white;
+        border: 2px solid black;
+    }
+    
+    .metric-item {
+        background: #f9fafb;
+        border: 1px solid #374151;
+    }
+    
+    .monitor-toggle {
+        background: black;
+        border: 2px solid white;
+    }
+}
